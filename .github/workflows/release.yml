@@ -1,0 +1,142 @@
+# Rilis — dipicu tag v*. Validasi (test + build), lalu tanda tangan + GitHub Release.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    name: Validasi (test + build rilis)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit test + build rilis
+        run: ./gradlew --no-daemon testDebugUnitTest assembleRelease bundleRelease --stacktrace
+
+      - name: Tulis release-notes.md dari pesan tag
+        run: |
+          set -euo pipefail
+          NOTES="$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")"
+          if [ -z "$NOTES" ]; then
+            NOTES="$(git log -1 --pretty=%B)"
+          fi
+          printf '%s\n' "$NOTES" > release-notes.md
+          echo "--- release-notes.md ---"
+          cat release-notes.md
+
+      - name: Upload APK rilis (unsigned)
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+      - name: Upload AAB rilis
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-aab
+          path: app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+
+      - name: Upload release-notes.md
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: release-notes.md
+          if-no-files-found: error
+
+  sign-and-release:
+    name: Sign + GitHub Release
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download semua artifact dari validate
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install build-tools 34.0.0 (zipalign + apksigner)
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "build-tools;34.0.0" > /dev/null
+
+      - name: Tanda tangan APK (apksigner)
+        id: sign
+        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          echo -n "$KEYSTORE_BASE64" | base64 -d > keystore.jks
+          $ANDROID_HOME/build-tools/34.0.0/zipalign -p -f 4 dist/release-apk/app-release-unsigned.apk app-release-aligned.apk
+          $ANDROID_HOME/build-tools/34.0.0/apksigner sign \
+            --ks keystore.jks \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "pass:$KEYSTORE_PASSWORD" \
+            --key-pass "pass:$KEY_PASSWORD" \
+            --out "FLOP-GO-${GITHUB_REF_NAME}-signed.apk" \
+            app-release-aligned.apk
+          $ANDROID_HOME/build-tools/34.0.0/apksigner verify --print-certs "FLOP-GO-${GITHUB_REF_NAME}-signed.apk"
+
+      - name: Fallback APK unsigned (secrets tidak tersedia)
+        if: ${{ secrets.KEYSTORE_BASE64 == '' }}
+        run: |
+          set -euo pipefail
+          cp dist/release-apk/app-release-unsigned.apk "FLOP-GO-${GITHUB_REF_NAME}-unsigned.apk"
+
+      - name: Tentukan file APK untuk rilis (signed atau unsigned)
+        id: files
+        run: |
+          set -euo pipefail
+          APK="$(ls FLOP-GO-*-signed.apk FLOP-GO-*-unsigned.apk 2>/dev/null | head -n 1 || true)"
+          if [ -z "$APK" ]; then
+            echo "Tidak ada APK (signed maupun unsigned) untuk dipublish." >&2
+            exit 1
+          fi
+          echo "apk=$APK" >> "$GITHUB_OUTPUT"
+
+      - name: Buat GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          body_path: dist/release-notes/release-notes.md
+          fail_on_unmatched_files: true
+          files: |
+            ${{ steps.files.outputs.apk }}
+            dist/release-aab/app-release.aab
+            dist/release-notes/release-notes.md

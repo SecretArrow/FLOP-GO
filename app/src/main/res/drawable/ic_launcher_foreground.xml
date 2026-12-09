@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FLOP GO launcher foreground: lime lightning bolt on transparent,
+     108dp adaptive-icon viewport. Bolt sits in the safe zone (center ~66dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- bolt body -->
+    <path
+        android:fillColor="#C6FF00"
+        android:pathData="M58.5,26 L38.5,58 L50.5,58 L47.5,82 L69.5,48 L56.5,48 Z" />
+
+    <!-- small energy spark top-right -->
+    <path
+        android:fillColor="#C6FF00"
+        android:pathData="M72,32 m-3.2,0 a3.2,3.2 0 1,1 6.4,0 a3.2,3.2 0 1,1 -6.4,0" />
+
+    <!-- small energy spark bottom-left -->
+    <path
+        android:fillColor="#C6FF00"
+        android:pathData="M36,74 m-2.4,0 a2.4,2.4 0 1,1 4.8,0 a2.4,2.4 0 1,1 -4.8,0" />
+</vector>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FLOP GO</string>
+    <string name="dynamic_receiver_permission_description">Permission to receive internal dynamic broadcasts (signature-protected).</string>
+    <string name="channel_daily_name">Pengingat Harian</string>
+    <string name="channel_daily_desc">Pengingat rutinitas farming harian FLOP testnet</string>
+    <string name="channel_faucet_name">Status Faucet</string>
+    <string name="channel_faucet_desc">Hasil klaim faucet dan status pool</string>
+    <string name="channel_voucher_name">Voucher &amp; Saldo</string>
+    <string name="channel_voucher_desc">Perubahan saldo voucher Agent terdeteksi</string>
+
+    <!-- Launcher / branding -->
+    <string name="launcher_bg_color">Latar ikon aplikasi</string>
+    <string name="cd_app_back">Kembali</string>
+    <string name="cd_refresh">Muat ulang</string>
+    <string name="cd_copy">Salin</string>
+    <string name="cd_expand_address">Tampilkan alamat penuh</string>
+    <string name="cd_collapse_address">Tutup alamat</string>
+    <string name="cd_open_scan">Buka di FLOPScan</string>
+
+    <!-- Dashboard -->
+    <string name="dash_greeting">Halo, Farmer</string>
+    <string name="dash_tagline">Tetap konsisten farming hari ini.</string>
+    <string name="dash_streak_label">hari streak farming</string>
+    <string name="dash_campaign_label">Kampanye voucher berakhir</string>
+    <string name="dash_countdown_done">Selesai</string>
+    <string name="dash_wallet_title">Wallet FLOP</string>
+    <string name="dash_wallet_missing_title">Belum ada wallet</string>
+    <string name="dash_wallet_missing_body">Buat wallet FLOP testnet untuk mulai farming dan klaim faucet.</string>
+    <string name="dash_wallet_missing_action">Buat / Impor Wallet</string>
+    <string name="dash_voucher_balance">Saldo voucher</string>
+    <string name="dash_copy_address">Salin alamat</string>
+    <string name="dash_quick_actions">Aksi Cepat</string>
+    <string name="dash_pools">Pool Faucet</string>
+    <string name="dash_stats">Statistik Jaringan</string>
+    <string name="dash_routine">Rutinitas Hari Ini</string>
+
+    <!-- Faucet claim -->
+    <string name="claim_title">Klaim Faucet</string>
+    <string name="claim_now">Klaim Sekarang</string>
+    <string name="claim_processing">Menandatangani &amp; mengirim…</string>
+    <string name="claim_success">Berhasil</string>
+    <string name="claim_pending">Pending</string>
+    <string name="claim_failed">Gagal</string>
+    <string name="claim_retry">Coba Lagi</string>
+    <string name="claim_again">Klaim Lagi</string>
+    <string name="claim_ok">Oke</string>
+    <string name="claim_retry_in">Coba lagi dalam %1$d dtk</string>
+    <string name="claim_note_refill">Refill 10 FLOP/24 jam butuh belanja settled \u2265 0,5 FLOP</string>
+    <string name="claim_need_wallet">Buat wallet dulu di menu Wallet sebelum klaim.</string>
+    <string name="claim_status_open">TERBUKA</string>
+    <string name="claim_status_closed">TERTUTUP</string>
+    <string name="claim_funded">pool terdanai</string>
+    <string name="claim_thin">pool tipis</string>
+
+    <!-- Wallet -->
+    <string name="wallet_title">Wallet</string>
+    <string name="wallet_create">Buat Wallet Baru</string>
+    <string name="wallet_import">Impor Mnemonic</string>
+    <string name="wallet_import_action">Impor &amp; Simpan</string>
+    <string name="wallet_saving">Menyimpan wallet…</string>
+    <string name="wallet_seed_title">Seed phrase Anda</string>
+    <string name="wallet_seed_warning">Tulis 12 kata ini di offline. Siapa pun yang memilikinya menguasai wallet.</string>
+    <string name="wallet_confirm_saved">Saya sudah menyimpan seed phrase</string>
+    <string name="wallet_save">Simpan Wallet</string>
+    <string name="wallet_import_hint">12 atau 24 kata dipisah spasi…</string>
+    <string name="wallet_import_invalid">Mnemonic tidak valid — periksa ejaan kata dan urutannya.</string>
+    <string name="wallet_cancel">Batal</string>
+    <string name="wallet_did">DID</string>
+    <string name="wallet_pubkey">Public key</string>
+    <string name="wallet_created">Dibuat</string>
+    <string name="wallet_copy">Salin</string>
+    <string name="wallet_share">Bagikan</string>
+    <string name="wallet_share_via">Bagikan alamat FLOP</string>
+    <string name="wallet_view_voucher">Lihat Voucher</string>
+    <string name="wallet_view_mnemonic">Lihat Mnemonic Cadangan</string>
+    <string name="wallet_reveal_title">Seed hanya untuk Anda</string>
+    <string name="wallet_reveal_body">Jangan pernah membagikan mnemonic ini. FLOP GO dan tim FLOP tidak akan pernah memintanya.</string>
+    <string name="wallet_reveal_show">Tampilkan</string>
+    <string name="wallet_mnemonic_backup">Mnemonic cadangan</string>
+    <string name="wallet_close">Tutup</string>
+    <string name="wallet_delete">Hapus Wallet</string>
+    <string name="wallet_delete_confirm">Hapus wallet?</string>
+    <string name="wallet_delete_body">Wallet dan mnemonic akan dihapus dari perangkat ini. Klaim faucet dan voucher tidak bisa dipulihkan tanpa mnemonic cadangan.</string>
+    <string name="wallet_delete_yes">Hapus</string>
+
+    <!-- Voucher -->
+    <string name="voucher_title">Voucher</string>
+    <string name="voucher_snapshot">Snapshot akun</string>
+    <string name="voucher_balance">Saldo</string>
+    <string name="voucher_nonce">Nonce</string>
+    <string name="voucher_txcount">Tx count</string>
+    <string name="voucher_fetched">Diambil</string>
+    <string name="voucher_open_scan">Buka di FLOPScan</string>
+    <string name="voucher_streams">Voucher stream</string>
+    <string name="voucher_empty_title">Belum ada voucher</string>
+    <string name="voucher_empty_body">Voucher Agent muncul setelah settlement transaksi inference kamu.</string>
+    <string name="voucher_no_wallet_title">Belum ada wallet</string>
+    <string name="voucher_no_wallet_body">Voucher tampil setelah kamu membuat wallet dan mulai farming.</string>
+    <string name="voucher_network">Jaringan</string>
+    <string name="voucher_instrument">Instrument</string>
+    <string name="voucher_available">Available</string>
+    <string name="voucher_escrowed">Escrowed</string>
+
+    <!-- Guide -->
+    <string name="guide_title">Panduan</string>
+    <string name="guide_fair_rules">Aturan Fair</string>
+    <string name="guide_anti_scam">Anti-Scam</string>
+    <string name="guide_links">Tautan resmi</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Lewati</string>
+    <string name="onboarding_next">Lanjut</string>
+    <string name="onboarding_start">Mulai Farming</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_theme_light">Terang</string>
+    <string name="settings_reminder">Jam pengingat</string>
+    <string name="settings_reminder_value">Jam pengingat: %02d:00</string>
+    <string name="settings_reminder_hint">Pengingat harian muncul pada jam ini setiap hari farming.</string>
+    <string name="settings_notif">Notifikasi</string>
+    <string name="settings_notif_daily">Pengingat harian</string>
+    <string name="settings_notif_daily_sub">Rutinitas farming tiap hari</string>
+    <string name="settings_notif_faucet">Status faucet</string>
+    <string name="settings_notif_faucet_sub">Hasil klaim &amp; status pool</string>
+    <string name="settings_notif_voucher">Voucher &amp; saldo</string>
+    <string name="settings_notif_voucher_sub">Perubahan voucher Agent</string>
+    <string name="settings_verify">Koneksi jaringan</string>
+    <string name="settings_verify_hint">Cek genesis hash faucet untuk memastikan kamu terhubung ke jaringan resmi.</string>
+    <string name="settings_verify_btn">Uji Koneksi Faucet</string>
+    <string name="settings_verify_ok">Genesis hash cocok — jaringan resmi</string>
+    <string name="settings_verify_failed">Verifikasi gagal</string>
+    <string name="settings_verify_mismatch">Genesis hash tidak cocok</string>
+    <string name="settings_verify_checking">Memverifikasi genesis hash…</string>
+    <string name="settings_about">Tentang</string>
+    <string name="settings_about_app">FLOP GO</string>
+    <string name="settings_about_version">1.0.0</string>
+    <string name="settings_about_campaign">Airdrop Agent 1,2 M FLOP</string>
+
+    <!-- Generic -->
+    <string name="common_retry">Coba lagi</string>
+    <string name="common_offline_prefix">Offline</string>
+    <string name="common_dash">—</string>
+</resources>

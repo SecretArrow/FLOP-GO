@@ -1,0 +1,58 @@
+# Nightly — verifikasi harian: lint, unit test, dan build APK debug.
+# Cron 03:17 UTC untuk menghindari beban GitHub tepat pada jam bulat.
+
+name: Nightly
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+# Jangan tumpang-tindih run nightly berikutnya.
+concurrency:
+  group: nightly
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  nightly:
+    name: Lint + Unit Test + Assemble Debug
+    runs-on: ubuntu-latest
+    # Cegah fork/sampah menjalankan cron; hanya repo upstream.
+    if: github.repository == 'SecretArrow/FLOP-GO'
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Lint + Unit Test + Assemble Debug
+        run: ./gradlew --no-daemon lint testDebugUnitTest assembleDebug --stacktrace
+
+      - name: Upload laporan lint (jika gagal)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-lint-report
+          path: |
+            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.xml
+          if-no-files-found: ignore
+
+      - name: Upload laporan unit test (jika gagal)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-unittest-report
+          path: app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore
