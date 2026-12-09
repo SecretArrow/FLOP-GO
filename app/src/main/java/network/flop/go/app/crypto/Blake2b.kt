@@ -3,8 +3,8 @@ package network.flop.go.app.crypto
 /** BLAKE2b (RFC 7693) — used for SS58 checksums ("SS58PRE" prefix). */
 object Blake2b {
     private val IV = longArrayOf(
-        0x6a09e667f3bcc908L, 0xbb67ae8584caa73bL, 0x3c6ef372fe94f82bL, 0xa54ff53a5f1d36f1L,
-        0x510e527fade682d1L, 0x9b05688c2b3e6c1fL, 0x1f83d9abfb41bd6bL, 0x5be0cd19137e2179L
+        7640891576956012808L, -4942790177534073029L, 4354685564936845355L, -6534734903238641935L,
+        5840696475078001361L, -7276294671716946913L, 2270897969802886507L, 6620516959819538809L
     )
     private val SIGMA = arrayOf(
         intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15),
@@ -80,13 +80,13 @@ object Blake2b {
 
     private fun g(v: LongArray, a: Int, b: Int, c: Int, d: Int, mx: Long, my: Long) {
         v[a] = v[a] + v[b] + mx
-        v[d] = (v[d] xor v[a]) rotateRight 32
+        v[d] = (v[d] xor v[a]).rotateRight(32)
         v[c] = v[c] + v[d]
-        v[b] = (v[b] xor v[c]) rotateRight 24
+        v[b] = (v[b] xor v[c]).rotateRight(24)
         v[a] = v[a] + v[b] + my
-        v[d] = (v[d] xor v[a]) rotateRight 16
+        v[d] = (v[d] xor v[a]).rotateRight(16)
         v[c] = v[c] + v[d]
-        v[b] = (v[b] xor v[c]) rotateRight 63
+        v[b] = (v[b] xor v[c]).rotateRight(63)
     }
 
     private fun leLong(b: ByteArray, off: Int): Long {

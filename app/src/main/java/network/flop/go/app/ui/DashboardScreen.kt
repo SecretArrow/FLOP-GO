@@ -37,9 +37,9 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.ripple.rememberRipple
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ripple
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -319,7 +319,7 @@ private fun QuickActionGrid(
 private fun QuickActionTile(action: QuickAction, modifier: Modifier = Modifier) {
     val haptics = LocalHapticFeedback.current
     val interaction = remember { MutableInteractionSource() }
-    val pressed by collectIsPressedAsState(interaction)
+    val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.96f else 1f, label = "quickScale")
     Surface(
         color = MaterialTheme.colorScheme.surfaceVariant,
@@ -329,7 +329,7 @@ private fun QuickActionTile(action: QuickAction, modifier: Modifier = Modifier) 
             .scale(scale)
             .clickable(
                 interactionSource = interaction,
-                indication = ripple
+                indication = ripple()
             ) {
                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                 action.onClick()
@@ -496,7 +496,7 @@ private fun ChecklistRow(title: String, done: Boolean, onToggle: () -> Unit) {
     val haptics = LocalHapticFeedback.current
     val checkScale by animateFloatAsState(if (done) 1.15f else 1f, label = "checkScale")
     val settleScale by animateFloatAsState(if (done) 1f else 0.9f, tween(200), label = "checkSettle")
-    val scale = if (done) checkSettle else checkScale
+    val scale = if (done) settleScale else checkScale
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Dimens.md),

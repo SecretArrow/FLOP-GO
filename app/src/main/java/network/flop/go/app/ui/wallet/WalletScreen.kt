@@ -266,7 +266,7 @@ private fun GeneratePromptCard(mnemonic: String, onCopy: (String) -> Unit, onCon
             verticalArrangement = Arrangement.spacedBy(Dimens.sm),
             modifier = Modifier
                 .fillMaxWidth()
-                .height((words.size / 2) * 40.dp)
+                .height(((words.size / 2) * 40).dp)
         ) {
             items(words, key = { it.second }, contentType = { "word" }) { (word, idx) ->
                 Surface(

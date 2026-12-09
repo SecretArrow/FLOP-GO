@@ -58,7 +58,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
         AppTopBar(
             title = "Pengaturan",
             showBack = true,
-            onBack = { (LocalContext.current as? android.app.Activity)?.finish() }
+            onBack = { (context as? android.app.Activity)?.finish() }
         )
         LazyColumn(
             state = listState,
@@ -173,7 +173,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                             modifier = Modifier.size(20.dp)
                         )
                     })
-                    when (verify) {
+                    when (val v = verify) {
                         VerifyState.Idle -> Text(
                             "Cek genesis hash faucet untuk memastikan kamu terhubung ke jaringan resmi.",
                             style = MaterialTheme.typography.bodyMedium,
@@ -189,7 +189,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                         )
                         is VerifyState.Failed -> StatusBanner(
                             type = BannerType.Error,
-                            message = verify.message
+                            message = v.message
                         )
                     }
                     PrimaryButton(

@@ -97,7 +97,7 @@ fun GuideScreen() {
         AppTopBar(
             title = "Panduan",
             showBack = true,
-            onBack = { (LocalContext.current as? android.app.Activity)?.finish() }
+            onBack = { (context as? android.app.Activity)?.finish() }
         )
         LazyColumn(
             state = listState,

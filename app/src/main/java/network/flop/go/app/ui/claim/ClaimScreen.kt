@@ -59,13 +59,14 @@ fun ClaimScreen(viewModel: ClaimViewModel) {
     val wallet by viewModel.wallet.collectAsStateWithLifecycle()
     val claimState by viewModel.claimState.collectAsStateWithLifecycle()
     val haptics = LocalHapticFeedback.current
+    val context = LocalContext.current
     val listState = rememberLazyListState()
 
     Column(modifier = Modifier.fillMaxWidth().navigationBarsPadding()) {
         AppTopBar(
             title = "Klaim Faucet",
             showBack = true,
-            onBack = { (LocalContext.current as? android.app.Activity)?.finish() },
+            onBack = { (context as? android.app.Activity)?.finish() },
             actions = {
                 RefreshIconButton(onClick = { viewModel.refreshBeforeStart() })
             }

@@ -54,7 +54,7 @@ fun VoucherScreen(viewModel: VoucherViewModel) {
         AppTopBar(
             title = "Voucher",
             showBack = true,
-            onBack = { (LocalContext.current as? android.app.Activity)?.finish() },
+            onBack = { (context as? android.app.Activity)?.finish() },
             actions = {
                 RefreshIconButton(onClick = { viewModel.refresh() })
             }
@@ -71,7 +71,8 @@ fun VoucherScreen(viewModel: VoucherViewModel) {
             modifier = Modifier.fillMaxWidth()
         ) {
             // wallet-less empty state
-            if (state.snapshot is UiState.Error && state.snapshot.message == "Belum ada wallet") {
+            val snap = state.snapshot
+            if (snap is UiState.Error && snap.message == "Belum ada wallet") {
                 item(key = "empty", contentType = "empty") {
                     EmptyStateCard(
                         icon = Icons.Filled.ConfirmationNumber,

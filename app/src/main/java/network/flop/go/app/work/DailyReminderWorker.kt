@@ -3,6 +3,7 @@ package network.flop.go.app.work
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import network.flop.go.app.notify.Notifier
 import network.flop.go.app.ui.settings.SettingsStore
 
 /**
@@ -26,7 +27,7 @@ class DailyReminderWorker(
         val matched = nowHour in hour..(hour + 5) // tolerance: window of 6h coverage
         if (!firedToday && matched) {
             val streak = graph.repository.state.value.streak
-            network.flop.go.app.notify.Notifier.notifyDailyReminder(applicationContext, streak)
+            Notifier.notifyDailyReminder(applicationContext, streak)
             settings.setLastReminderDay(today)
         }
         return Result.success()

@@ -116,7 +116,7 @@ object SubstrateCrypto {
     // ---------- faucet claim message ----------
     fun faucetClaimMessage(address: String, nonce: Long): String {
         // spec: flop-faucet-agent/v1|<genesis-hash>|<address>|<nonce>  (nonce decimal, <= 19 digits)
-        require(nonce in 0..9999999999999999999L) { "nonce out of range" }
+        require(nonce >= 0) { "nonce out of range" }
         return "flop-faucet-agent/v1|$FLOP_GENESIS_HASH|$address|$nonce"
     }
 

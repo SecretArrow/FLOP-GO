@@ -189,7 +189,7 @@ fun PrimaryButton(
     leadingIcon: ImageVector? = null
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val pressed by collectIsPressedAsState(interaction)
+    val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.97f else 1f, label = "primaryScale")
     Button(
         onClick = onClick,
@@ -229,7 +229,7 @@ fun SecondaryButton(
     leadingIcon: ImageVector? = null
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val pressed by collectIsPressedAsState(interaction)
+    val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.97f else 1f, label = "secondaryScale")
     Button(
         onClick = onClick,
