@@ -19,12 +19,12 @@ object Pbkdf2 {
         var block = 1
         while (offset < dkLen) {
             val blockInput = salt + intTo4Bytes(block)
-            val u = mac.doFinal(blockInput)
+            var u = mac.doFinal(blockInput)
             val t = u.copyOf()
             var i = 1
             while (i < rounds) {
-                val u2 = mac.doFinal(u)
-                for (j in t.indices) t[j] = (t[j].toInt() xor u2[j].toInt()).toByte()
+                u = mac.doFinal(u) // U_i = PRF(P, U_{i-1})
+                for (j in t.indices) t[j] = (t[j].toInt() xor u[j].toInt()).toByte()
                 i++
             }
             val n = minOf(dkLen - offset, t.size)

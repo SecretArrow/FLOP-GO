@@ -18,9 +18,9 @@ object Ed25519Curve {
     private val BY = BigInteger("46316835694926478169428394003475163141307993866256225615783033603165251855960")
     private val P = BigInteger.TWO.pow(255).subtract(BigInteger.valueOf(19))
     private val D = BigInteger.valueOf(-121665)
-        .multiply(BigInteger.valueOf(121666))
         .mod(P)
-        .modInverse(P) // -121665/121666 mod p
+        .multiply(BigInteger.valueOf(121666).modInverse(P))
+        .mod(P) // d = -121665 * (121666^-1) mod p
 
     /** Scalar multiplication of base point; scalar is 32 bytes little-endian (already clamped). */
     fun scalarMultBase(scalar: ByteArray): ByteArray {
