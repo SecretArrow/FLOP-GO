@@ -109,7 +109,7 @@ object SubstrateCrypto {
     fun didKeyToPublicKey(did: String): ByteArray {
         require(did.startsWith("did:key:z")) { "not a did:key" }
         val raw = Base58.decode(did.removePrefix("did:key:z"))
-        require(raw.size == 34 && raw[0].toInt() == 0xED && raw[1].toInt() == 0x01) { "not ed25519-pub multicodec" }
+        require(raw.size == 34 && (raw[0].toInt() and 0xFF) == 0xED && raw[1].toInt() == 0x01) { "not ed25519-pub multicodec" }
         return raw.copyOfRange(2, 34)
     }
 
