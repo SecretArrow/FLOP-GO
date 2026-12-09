@@ -93,12 +93,12 @@ jobs:
 
       - name: Tanda tangan APK (apksigner)
         id: sign
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        if: env.KEYSTORE_BASE64 != ''
         run: |
           set -euo pipefail
           echo -n "$KEYSTORE_BASE64" | base64 -d > keystore.jks
@@ -113,7 +113,7 @@ jobs:
           $ANDROID_HOME/build-tools/34.0.0/apksigner verify --print-certs "FLOP-GO-${GITHUB_REF_NAME}-signed.apk"
 
       - name: Fallback APK unsigned (secrets tidak tersedia)
-        if: ${{ secrets.KEYSTORE_BASE64 == '' }}
+        if: env.KEYSTORE_BASE64 == ''
         run: |
           set -euo pipefail
           cp dist/release-apk/app-release-unsigned.apk "FLOP-GO-${GITHUB_REF_NAME}-unsigned.apk"
