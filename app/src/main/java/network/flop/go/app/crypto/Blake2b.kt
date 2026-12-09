@@ -59,7 +59,7 @@ object Blake2b {
         // t is folded BEFORE the round function
         v[12] = v[12] xor (count and 0xFFFFFFFFL)
         v[13] = v[13] xor (count ushr 32)
-        if (last) v[14] = v[14] xor Long.MIN_VALUE.inv() // f = true -> invert all bits (0xFFFF...FFFF)
+        if (last) v[14] = -1L xor v[14] // f = true -> XOR with 0xFFFF...FFFF (flip ALL bits)
         for (r in 0 until 12) {
             val s = SIGMA[r]
             mixRound(v, m, s)
