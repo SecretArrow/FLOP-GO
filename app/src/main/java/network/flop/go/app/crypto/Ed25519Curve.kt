@@ -16,7 +16,7 @@ object Ed25519Curve {
     // Base point B — x is the EVEN root (canonical encoding 5866...66 has MSB 0).
     private val BX = BigInteger("15112221349535400772501151409588531511454012693041857206046113283949847762202")
     private val BY = BigInteger("46316835694926478169428394003475163141307993866256225615783033603165251855960")
-    private val P = BigInteger.TWO.pow(255).subtract(BigInteger.valueOf(19))
+    private val P = BigInteger.valueOf(2).pow(255).subtract(BigInteger.valueOf(19))
     private val D = BigInteger.valueOf(-121665)
         .mod(P)
         .multiply(BigInteger.valueOf(121666).modInverse(P))
@@ -33,13 +33,13 @@ object Ed25519Curve {
         // A = (Y1-X1)*(Y2-X2); B = (Y1+X1)*(Y2+X2); C = T1*2*d*T2; D = Z1*2*Z2
         // E = B-A; F = D-C; G = D+C; H = B+A
         // X3 = E*F; Y3 = G*H; T3 = E*H; Z3 = F*G
-        var qx = BigInteger.ZERO
-        var qy = BigInteger.ONE
-        var qz = BigInteger.ONE
-        var qt = BigInteger.ZERO // neutral (0,1)
+        var qx = BigInteger.valueOf(0)
+        var qy = BigInteger.valueOf(1)
+        var qz = BigInteger.valueOf(1)
+        var qt = BigInteger.valueOf(0) // neutral (0,1)
         var px = BX
         var py = BY
-        var pz = BigInteger.ONE
+        var pz = BigInteger.valueOf(1)
         var pt = BX.multiply(BY).mod(P)
         var k = s
         while (k.signum() > 0) {
@@ -47,8 +47,8 @@ object Ed25519Curve {
                 // Q += P
                 val a = qy.subtract(qx).multiply(py.subtract(px)).mod(P)
                 val b = qy.add(qx).multiply(py.add(px)).mod(P)
-                val c = qt.multiply(BigInteger.TWO).multiply(D).multiply(pt).mod(P)
-                val dd = qz.multiply(BigInteger.TWO).multiply(pz).mod(P)
+                val c = qt.multiply(BigInteger.valueOf(2)).multiply(D).multiply(pt).mod(P)
+                val dd = qz.multiply(BigInteger.valueOf(2)).multiply(pz).mod(P)
                 val e = b.subtract(a)
                 val f = dd.subtract(c)
                 val g = dd.add(c)
@@ -61,8 +61,8 @@ object Ed25519Curve {
             // P = 2P (same formula with x1=x2, y1=y2)
             val a = py.subtract(px).multiply(py.subtract(px)).mod(P)
             val b = py.add(px).multiply(py.add(px)).mod(P)
-            val c = pt.multiply(BigInteger.TWO).multiply(D).multiply(pt).mod(P)
-            val dd = pz.multiply(BigInteger.TWO).multiply(pz).mod(P)
+            val c = pt.multiply(BigInteger.valueOf(2)).multiply(D).multiply(pt).mod(P)
+            val dd = pz.multiply(BigInteger.valueOf(2)).multiply(pz).mod(P)
             val e = b.subtract(a)
             val f = dd.subtract(c)
             val g = dd.add(c)
@@ -89,7 +89,7 @@ object Ed25519Curve {
     }
 
     private fun leBytesToBigInt(b: ByteArray): BigInteger {
-        var r = BigInteger.ZERO
+        var r = BigInteger.valueOf(0)
         for (i in b.size - 1 downTo 0) {
             r = r.shiftLeft(8).or(BigInteger.valueOf(b[i].toLong() and 0xFF))
         }
